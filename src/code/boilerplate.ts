@@ -18,6 +18,7 @@ const codeBoilerplate = ({ language, source }) => {
         </head>
         <body>
           <div id="content">${source}</div>
+          <script type="module" src="/markdown/mermaid.js"></script>
         </body>
       `;
     }

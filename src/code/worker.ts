@@ -1,3 +1,6 @@
+import type {} from "../marked";
+
+importScripts("/assets/js/prism.js");
 importScripts("/js/marked.js");
 importScripts("/js/code.boilerplate.js");
 importScripts("/assets/babel@7.27.2/babel.min.js");

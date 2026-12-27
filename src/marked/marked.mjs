@@ -2,8 +2,8 @@
 import { Marked } from "marked";
 import { markedHighlight } from "marked-highlight";
 import markedKatex from "marked-katex-extension";
-import "./prism.js";
 
+/** @type {import('../../dist/assets/js/prism.js')} */ // @ts-ignore
 const Prism = globalThis.Prism;
 
 const marked = new Marked(

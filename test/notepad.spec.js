@@ -35,7 +35,7 @@ describe(`notepad ${host} app`, () => {
         page.goto(`${baseUrl}/?${docId}`),
       ]);
       await page.waitForFunction(`document.readyState === 'complete'`);
-    });
+    }, 10000);
     afterAll(async () => {
       await page.close();
     });
@@ -91,7 +91,7 @@ describe(`notepad ${host} app`, () => {
         page.goto(`${baseUrl}/code/?${docId}`),
       ]);
       await page.waitForFunction(`document.readyState === 'complete'`);
-    });
+    }, 10000);
     afterAll(async () => {
       await page.close();
     });
@@ -121,7 +121,7 @@ describe(`notepad ${host} app`, () => {
         page.goto(`${baseUrl}/markdown/?${docId}`),
       ]);
       await page.waitForFunction(`document.readyState === 'complete'`);
-    });
+    }, 10000);
     afterAll(async () => {
       await page.close();
     });

@@ -14,7 +14,7 @@ const codeBoilerplate = ({ language, source }) => {
         <head>
           <link href="/markdown/prism.css" rel="stylesheet" />
           <link href="/markdown/markdown.css" rel="stylesheet" />
-          <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css">
+          <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.10/dist/katex.min.css">
         </head>
         <body>
           <div id="content">${source}</div>
@@ -37,7 +37,7 @@ const codeBoilerplate = ({ language, source }) => {
         ? `
         <body><pre class="mermaid">${source}</pre>
         <script type="module">
-          import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+          import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.esm.min.mjs';
           mermaid.initialize({ startOnLoad: false });
           mermaid.run().catch((err)=>{
             console.error(err);

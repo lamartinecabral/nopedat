@@ -7,7 +7,7 @@
   "dependencies": {
     "dotenv": "18.0.10",
     "jest": "30.5.2",
-    "puppeteer": "25.19.0"
+    "puppeteer": "26.3.0"
   },
   "devDependencies": {
     "@types/jest": "30.0.0"

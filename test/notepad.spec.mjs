@@ -1,13 +1,13 @@
 // @ts-check
-const puppeteer = require("puppeteer");
-const child_process = require("node:child_process");
-const { expect, beforeAll, afterAll } = require("@jest/globals");
-const { docId, host, projectName } = require("./test.env");
+import puppeteer from "puppeteer";
+import child_process from "node:child_process";
+import { expect, beforeAll, afterAll } from "@jest/globals";
+import { docId, host, projectName } from "./test.env.mjs";
 
 describe(`notepad ${host} app`, () => {
   /** @type {child_process.ChildProcess} */ let server;
-  /** @type {puppeteer.Browser} */ let browser;
-  /** @type {puppeteer.Page} */ let page;
+  /** @type {import("puppeteer").Browser} */ let browser;
+  /** @type {import("puppeteer").Page} */ let page;
   /** @type {string} */ let baseUrl;
   /** @type {string} */ let currentText;
 

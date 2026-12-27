@@ -1,13 +1,13 @@
 {
   "scripts": {
-    "test": "jest",
-    "test:local": "HOST=local jest",
-    "test:remote": "HOST=remote jest"
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest",
+    "test:local": "HOST=local npm test",
+    "test:remote": "HOST=remote npm test"
   },
   "dependencies": {
     "dotenv": "18.0.10",
     "jest": "30.5.2",
-    "puppeteer": "24.40.0"
+    "puppeteer": "25.19.0"
   },
   "devDependencies": {
     "@types/jest": "30.0.0"

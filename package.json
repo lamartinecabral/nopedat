@@ -1,7 +1,7 @@
 {
     "engines": {
-        "node": "24",
-        "npm": "11"
+        "node": "26",
+        "npm": "12"
     },
     "scripts": {
         "postinstall": "node scripts/update-static-files.js",

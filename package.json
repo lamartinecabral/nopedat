@@ -7,6 +7,7 @@
         "postinstall": "node scripts/update-static-files.js",
         "build": "webpack --mode=production",
         "start": "webpack server --mode=development --open --static=dist --port=8000",
+        "lint": "biome lint",
         "test": "cd test && npm ci && npm run test:local",
         "typecheck": "tsc --noEmit --checkJs",
         "serve": "python3 -m http.server -d dist",
@@ -31,6 +32,7 @@
         "qrcode": "1.5.4"
     },
     "devDependencies": {
+        "@biomejs/biome": "2.6.12",
         "@lamartinecabral/freedom": "1.0.0",
         "@lamartinecabral/sekret": "1.0.0",
         "@types/babel__standalone": "7.1.9",

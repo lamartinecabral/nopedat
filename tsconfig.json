@@ -4,6 +4,7 @@
   "compilerOptions": {
     "allowJs": true,
     "strict": true,
+    "skipLibCheck": true,
     "noImplicitAny": false,
     "outDir": "dist/js/",
     "target": "ES5",

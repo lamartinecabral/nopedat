@@ -23,7 +23,7 @@
         "codemirror": "6.0.2",
         "codemirror-lang-mermaid": "0.5.0",
         "dotenv": "17.4.2",
-        "firebase": "12.11.0",
+        "firebase": "13.5.1",
         "marked": "17.0.4",
         "marked-highlight": "2.2.3",
         "marked-katex-extension": "5.1.7",
@@ -34,12 +34,15 @@
         "@lamartinecabral/freedom": "1.0.0",
         "@lamartinecabral/sekret": "1.0.0",
         "@types/babel__standalone": "7.1.9",
-        "firebase-tools": "15.11.0",
+        "firebase-tools": "16.0.1",
         "prettier": "3.8.1",
         "ts-loader": "9.5.4",
         "typescript": "5.9.3",
-        "webpack": "5.105.4",
-        "webpack-cli": "7.0.2",
-        "webpack-dev-server": "5.2.3"
+        "webpack": "5.114.4",
+        "webpack-cli": "7.3.4",
+        "webpack-dev-server": "5.2.7"
+    },
+    "overrides": {
+        "websocket-driver": "0.8.3"
     }
 }

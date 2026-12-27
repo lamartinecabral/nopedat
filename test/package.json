@@ -5,8 +5,8 @@
     "test:remote": "HOST=remote jest"
   },
   "dependencies": {
-    "dotenv": "17.4.2",
-    "jest": "30.3.0",
+    "dotenv": "18.0.10",
+    "jest": "30.5.2",
     "puppeteer": "24.40.0"
   },
   "devDependencies": {

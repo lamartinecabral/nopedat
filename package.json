@@ -1,4 +1,8 @@
 {
+    "engines": {
+        "node": "24",
+        "npm": "11"
+    },
     "scripts": {
         "postinstall": "node scripts/update-static-files.js",
         "build": "webpack --mode=production",

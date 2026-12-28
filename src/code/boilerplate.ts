@@ -12,7 +12,7 @@ const codeBoilerplate = ({ language, source }) => {
     case "markdown": {
       return `
         <head>
-          <link href="/markdown/prism.css" rel="stylesheet" />
+          <link href="/assets/css/prism.css" rel="stylesheet" />
           <link href="/markdown/markdown.css" rel="stylesheet" />
           <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.10/dist/katex.min.css">
         </head>

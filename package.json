@@ -8,6 +8,7 @@
         "build": "webpack --mode=production",
         "start": "webpack server --mode=development --open --static=dist --port=8000",
         "lint": "biome lint",
+        "format": "prettier --write .",
         "test": "cd test && npm ci && npm run test:local",
         "typecheck": "tsc --noEmit --checkJs",
         "serve": "python3 -m http.server -d dist",

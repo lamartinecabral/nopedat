@@ -26,7 +26,9 @@ The application is driven by the URL, where the active note is identified by a d
 ## Technical Architecture
 
 ### The Preview Pipeline
+
 The code editor's live preview is powered by a dedicated **Web Worker** (`src/code/worker.js`) to keep the UI thread responsive.
+
 - **Transformations**: The worker handles language-specific transformations:
   - **JSX/TSX**: Transpiled in-worker using `@babel/standalone` with React and TypeScript presets.
   - **Markdown**: Parsed to HTML via `marked`.
@@ -35,18 +37,23 @@ The code editor's live preview is powered by a dedicated **Web Worker** (`src/co
 - **Syntax Highlighting**: The code worker loads Prism from `/assets/js/prism.js` so markdown and code previews share the same highlighting runtime.
 
 ### State and UI Philosophy
+
 The project avoids heavy UI frameworks in favor of a minimalist, first-party stack:
+
 - **DOM Construction**: Uses `@lamartinecabral/freedom`, a lightweight utility library for declarative DOM creation.
 - **State Management**: Employs a custom `Subject` class—a simple observable implementation—to drive UI updates without the overhead of a global state container.
 - **Caching**: Extensively uses `localStorage` for note text caching (for owners), theme preferences, and note history.
 
 ### Firebase Integration & Isolation
+
 A key architectural detail is the use of **named Firebase App instances**. By calling `firebase.initApp(docId)`, the application isolates the Firebase Auth state per note. This enables a **per-note synthetic login model**, where an owner can authenticate using a generated email (`<docId>@notepade.web.app`) without affecting the authentication state of other open notes.
 
 ## Data Model & Security
 
 ### Firestore Schema & Rules
+
 The primary data resides in the `docs` collection, where each document contains a `text` field and optional `protected` (UID) and `public` (boolean) flags. Access control is enforced strictly via **Firestore Security Rules**:
+
 - **Atomic Updates**: Rules enforce that only one top-level field can be changed per operation (using `diff().affectedKeys()`), preventing accidental state corruption.
 - **Access Tiers**:
   - **Unprotected**: Open read/write access for everyone.
@@ -55,7 +62,9 @@ The primary data resides in the `docs` collection, where each document contains 
 - **Ownership**: A separate `ownerships` collection tracks account-based claims. Claiming a note requires a verified email and is blocked if the note is already `protected`.
 
 ### Secret Notes
+
 Secret notes utilize a separate encrypted flow via `@lamartinecabral/sekret`. The note ID serves as the encryption key:
+
 - The Firestore document key is derived by encrypting the ID with itself.
 - The note body is encrypted before being written to Firestore and decrypted upon retrieval.
 - This ensures that neither the document ID nor the content is stored in plaintext on the server.
@@ -63,11 +72,14 @@ Secret notes utilize a separate encrypted flow via `@lamartinecabral/sekret`. Th
 ## Build, Tooling & Deployment
 
 ### Multi-Tier Build Strategy
+
 The project uses a multi-entry Webpack configuration to balance features and compatibility:
+
 - **Modern Bundles**: Used for the majority of routes (Account, Code, Markdown, etc.).
 - **Legacy Bundles**: The main editor and a Firebase 8 compatibility path are targeted to **ES5** to support older clients.
 
 ### Development & Quality Assurance
+
 - **Type Safety**: The project uses plain JavaScript with `@ts-check` annotations and a repository-wide `tsc --noEmit` step for static type checking.
 - **Tooling**: Development targets Node.js 26 and npm 12. Biome provides linting through `npm run lint`, while JavaScript and TypeScript files use Prettier for editor formatting.
 - **Deployment**: Deployed via Firebase Hosting. The deployment process includes a custom script that stamps the build with a commit SHA and timestamp.

@@ -16,7 +16,7 @@ The application's core UX is driven by the URL. A single `docId` can be experien
 * **Main Editor:** A lightweight, highly compatible text editor (transpiled to ES5) for maximum device support.
 * **Code Editor:** A professional editing surface featuring language selection and on-demand formatting via Prettier.
 * **Specialized Rendering Routes:** 
-    * `/markdown`: Live rendering with syntax highlighting (`marked`, `katex`).
+    * `/markdown`: Live rendering with syntax highlighting (`marked`, `Prism`, `katex`).
     * `/mermaid`: Direct diagram rendering using the Mermaid runtime.
     * `/play`, `/script`, & `/react`: Interactive, iframe-based live previews for HTML, JavaScript, and JSX/React content.
   * **Utility Views:** Specialized routes for QR code generation (`/qrcode`), intelligent file downloads (`/download`), and a local history view (`/history`).

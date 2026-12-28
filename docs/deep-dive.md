@@ -15,7 +15,7 @@ The application is driven by the URL, where the active note is identified by a d
 - **The Main Editor**: A lightweight, textarea-based experience. It is deliberately kept simple and transpiled to **ES5** to ensure compatibility with legacy devices and older browsers.
 - **The Code Editor**: A professional-grade editing surface featuring language selection, per-note language preference caching, and on-demand formatting via Prettier.
 - **Specialized Rendering Routes**:
-  - `/markdown`: Renders note text live using a bundled `marked` build, extended with `marked-highlight` for syntax highlighting and `marked-katex-extension` for mathematical notation.
+  - `/markdown`: Renders note text live using a bundled `marked` build, extended with `marked-highlight` for code highlighting, `Prism` for rendered-code syntax highlighting, and `marked-katex-extension` for mathematical notation.
   - `/mermaid`: Renders diagrams directly using the Mermaid runtime.
   - `/play`, `/script`, and `/react`: Provide live, iframe-based previews for HTML, JavaScript, and JSX/React content.
   - `/qrcode`: Generates a scannable QR code of the note while allowing lightweight, debounced editing of the source text.
@@ -31,7 +31,8 @@ The code editor's live preview is powered by a dedicated **Web Worker** (`src/co
   - **JSX/TSX**: Transpiled in-worker using `@babel/standalone` with React and TypeScript presets.
   - **Markdown**: Parsed to HTML via `marked`.
   - **HTML/JS/Mermaid**: Wrapped in specialized boilerplate documents.
-- **Lightweight Bundling**: To keep the worker bundle small, heavy runtimes like **React 19.2.0** and **Mermaid 11** are loaded via versioned CDN assets within the generated preview documents.
+- **Lightweight Bundling**: To keep the worker bundle small, heavy runtimes like **React 19.2.0** and **Mermaid 13** are loaded via versioned CDN assets within the generated preview documents.
+- **Syntax Highlighting**: The code worker loads Prism from `/assets/js/prism.js` so markdown and code previews share the same highlighting runtime.
 
 ### State and UI Philosophy
 The project avoids heavy UI frameworks in favor of a minimalist, first-party stack:
@@ -68,9 +69,10 @@ The project uses a multi-entry Webpack configuration to balance features and com
 
 ### Development & Quality Assurance
 - **Type Safety**: The project uses plain JavaScript with `@ts-check` annotations and a repository-wide `tsc --noEmit` step for static type checking.
+- **Tooling**: Development targets Node.js 26 and npm 12. Biome provides linting through `npm run lint`, while JavaScript and TypeScript files use Prettier for editor formatting.
 - **Deployment**: Deployed via Firebase Hosting. The deployment process includes a custom script that stamps the build with a commit SHA and timestamp.
 - **Static Sync**: A `postinstall` script ensures that CDN references for internal dependencies (like `freedom`) always match the version pinned in `package.json`.
-- **Testing**: A comprehensive E2E suite in `test/notepad.spec.js` validates the consistency of note content across all specialized routes.
+- **Testing**: A comprehensive E2E suite in `test/notepad.spec.mjs` validates the consistency of note content across all specialized routes. Jest runs as an ES modules test suite under Node.js with `NODE_OPTIONS=--experimental-vm-modules`.
 
 ## Overall Assessment
 
